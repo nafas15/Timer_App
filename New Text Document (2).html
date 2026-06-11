@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f8ff; /* Light blue background */
+            font-family: Arial, sans-serif;
+        }
+        #timer {
+            font-size: 48px;
+            color: #2e8bff; /* Blue text */
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #2e8bff; /* Blue button */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1e6bb8; /* Darker blue on hover */
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <div id="timer">04:00</div>
+        <button id="startStopBtn">Start</button>
+        <button id="resetBtn">Reset</button>
+    </div>
+
+    <audio id="alarmSound" src="data:audio/wav;base64,UklGRiAAAABXQVZFZm10IBAAAAABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAACABAAEAAQAAEAA=="></audio>
+
+    <script>
+        let timer;
+        let isRunning = false;
+        let timeRemaining = 240; // 4 minutes in seconds
+
+        const timerDisplay = document.getElementById('timer');
+        const startStopBtn = document.getElementById('startStopBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const alarmSound = document.getElementById('alarmSound');
+
+        function updateDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function countdown() {
+            if (timeRemaining > 0) {
+                timeRemaining--;
+                updateDisplay();
+            } else {
+                alarmSound.play();
+                clearInterval(timer);
+                isRunning = false;
+                startStopBtn.textContent = 'Start';
+            }
+        }
+
+        startStopBtn.addEventListener('click', () => {
+            if (isRunning) {
+                clearInterval(timer);
+                isRunning = false;
+                startStopBtn.textContent = 'Start';
+            } else {
+                timer = setInterval(countdown, 1000);
+                isRunning = true;
+                startStopBtn.textContent = 'Stop';
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            clearInterval(timer);
+            timeRemaining = 240; // Reset to 4 minutes
+            updateDisplay();
+            isRunning = false;
+            startStopBtn.textContent = 'Start';
+        });
+
+        updateDisplay(); // Initial display
+    </script>
+
+</body>
+</html>
